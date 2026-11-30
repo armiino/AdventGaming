@@ -18,3 +18,5 @@ Für neue Mitarbeitende: zuerst [Projekt-README](../README.md), dann [Architektu
 [Memory-Codeprüfung](software/memory-review.md): Kandidaten, Befunde, Anpassungen und Prüfergebnisse des zweiten Spiels.
 
 Dokumentation gehört zum Code: bei einer Schnittstellen- oder Ablaufänderung im selben Commit aktualisieren.
+
+[Memory: Computergegner und zwei Handys](software/multiplayer.md) · [Raum-API](software/room-api.md)

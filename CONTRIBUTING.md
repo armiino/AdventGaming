@@ -13,7 +13,7 @@
 - An Modulgrenzen Typen aus `web/src/contracts/types.d.ts` über JSDoc verwenden. `npm run typecheck` prüft eigenen Browsercode, Konfiguration und alle Simulatormodule einschließlich HTTP strikt. Buildwerkzeuge und Tests werden durch Verhaltensprüfungen abgedeckt; fremder Spielcode ist bewusst nicht Teil der Typprüfung.
 - Server: HTTP-Verarbeitung nach `simulator/http/`, Anwendungsregeln nach `simulator/application/`. Services erhalten Konfiguration/Abhängigkeiten als Argumente und verwenden fachliche Fehlercodes statt HTTP-Statuscodes.
 - Eine Datei hat einen klaren Zweck. Keine spielabhängigen `if`-Ketten in `app.js`, kein direkter `fetch` aus einem Spiel, keine fest eingebauten Tageskoordinaten in der Steuerlogik.
-- DOM nur in Ansichten; HTTP nur im Controller-Client. Gemeinsam verwendete Regeln in `domain/` oder `contracts/`, nicht zwischen Ansichten hin- und herimportieren.
+- DOM nur in Ansichten; HTTP nur in den Controller-/Raum-Clients. Gemeinsam verwendete Regeln in `domain/` oder `contracts/`, nicht zwischen Ansichten hin- und herimportieren.
 - Texte mit `textContent` einsetzen. Fremdspiele vor Aufnahme prüfen; ein gleicher Ursprung ist keine Sicherheitsisolation.
 - Keine vorsorglichen Frameworks, Klassenhierarchien oder generischen Plugin-Systeme. Zuerst den konkreten Anwendungsfall lösen.
 - Fehler sichtbar melden; asynchrone Runden gegen veraltete Antworten absichern. Keine stillen Erfolgsmeldungen bei fehlender Controllerbestätigung.

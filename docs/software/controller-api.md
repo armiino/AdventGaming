@@ -57,14 +57,16 @@ parent.postMessage(
 );
 ```
 
-Die Reise prüft Ursprung, Framefenster, Typ, Version, Spiel-ID und Runden-ID, dann ruft sie `/api/game/win` auf. Ein Spiel ruft die Controller-API nicht selbst auf. Der Host verhindert parallele Gewinnübertragungen und ignoriert verspätete UI-Ergebnisse geschlossener Runden.
+Die Reise prüft Ursprung, Framefenster, Typ, Version, Spiel-ID und Runden-ID, dann ruft sie `/api/game/win` auf. Ein Spiel ruft die Licht-/Gewinn-API nicht selbst auf. Memory nutzt für die Zweispieler-Verbindung einen getrennten Raum-Client. Der Host verhindert parallele Gewinnübertragungen und ignoriert verspätete UI-Ergebnisse geschlossener Runden.
 
 ## Grenzen
 
-Ein privates lokales Projekt, keine öffentliche Mehrbenutzerplattform: keine Anmeldung, kein serverseitiger Beweis, dass wirklich gewonnen wurde, kein Mehrgeräte-Abgleich per Polling. Ein zweiter Browser kann die gemeinsame Runde ersetzen; die erste Runde erhält dann 409. Beide Ansichten aktualisieren sich nur auf eigene Anfragen bzw. Neuladen.
+Ein privates lokales Projekt, keine öffentliche Mehrbenutzerplattform: keine Anmeldung und kein serverseitiger Beweis, dass wirklich gewonnen wurde. Memory gleicht seine Partie über die zusätzliche [Raum-API](room-api.md) zwischen zwei Geräten ab. Gäste starten dabei keine neue Controller-Runde. Ein unabhängiger zweiter Tagesstart ersetzt weiterhin die aktive Runde; bestehende Räume werden dann ungültig. Die allgemeine Lichtansicht wird weiterhin nur auf eigene Anfragen bzw. Neuladen aktualisiert.
 
 iframes trennen Spiel-Layout und Lebensdauer, aber gleich-originige Spiele sind kein Sicherheits-Sandbox für beliebigen Fremdcode. Deshalb ausschließlich geprüfte, lokal gespeicherte Quellen verwenden. CSP beschränkt Skripte/Verbindungen auf den eigenen Ursprung. Keine Cloud-Anbindung und kein Internet-Portforwarding. [MDN: postMessage und Herkunftsprüfung](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage).
 
 ## Übergang zur Firmware
 
 `npm run build` erzeugt `dist/controller-config.json` aus denselben Stations- und LED-Daten wie der Simulator. Die Firmware soll diese validierte Konfiguration laden; Browsercode bleibt gleich. Auf dem ESP `simulated: false` liefern, dieselben Fehler-/Rundenregeln implementieren und statische Dateitypen korrekt ausliefern. Der heutige API-Vertrag ist implementiert und getestet; seine Firmwareimplementierung steht noch aus.
+
+Für den Zweispielermodus muss die Firmware zusätzlich den [Raumvertrag](room-api.md) implementieren. Eine reine Umsetzung der ursprünglichen Licht-/Spiel-Endpunkte reicht dafür nicht.

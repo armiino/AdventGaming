@@ -44,28 +44,14 @@ button {
   min-height: 44px;
   touch-action: manipulation;
 }
-#restart {
-  color: #eaf0e5;
-  background: #1b3c3b;
-  border: 1px solid #789285;
-  border-radius: 10px;
-  padding: 8px 12px;
-  font-size: 14px;
-  flex-shrink: 0;
-}
+
 .intro {
   font-size: 15px;
   line-height: 1.5;
   color: #c2d2c7;
   margin: 15px 0;
 }
-.stats {
-  display: flex;
-  justify-content: space-between;
-  color: #c2d2c7;
-  font-size: 14px;
-  margin-bottom: 14px;
-}
+
 output {
   color: #efc979;
   font-weight: 650;
@@ -137,9 +123,6 @@ a {
   h1 {
     font-size: 23px;
   }
-  #restart {
-    max-width: 86px;
-  }
   .memory-grid {
     gap: 8px;
   }
@@ -151,4 +134,90 @@ a {
   * {
     transition: none !important;
   }
+}
+
+[hidden] {
+  display: none !important;
+}
+.mode-buttons {
+  display: grid;
+  gap: 10px;
+}
+button:not(.memory-card) {
+  border: 1px solid #789285;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #1b3c3b;
+  color: #eaf0e5;
+  font-size: 16px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 16px;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #173432;
+  color: #eaf0e5;
+  border: 1px solid #789285;
+  border-radius: 8px;
+  font: inherit;
+}
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+#join-code {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+#invitation {
+  border: 1px solid #688779;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 16px 0;
+}
+#room-code {
+  color: #efc979;
+  letter-spacing: 0.12em;
+}
+#invite-link {
+  font-size: 14px;
+}
+#connection-status {
+  color: #efc979;
+  font-size: 16px;
+}
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+  font-size: 16px;
+}
+#change-mode {
+  margin: 16px 0;
+  width: 100%;
+}
+footer {
+  margin-top: 20px;
+}
+.intro,
+.status {
+  font-size: 16px;
+}
+
+summary {
+  cursor: pointer;
+  font-size: 16px;
+  min-height: 28px;
 }

@@ -2,7 +2,7 @@
 
 Eine persönliche Adventsreise mit 24 Stationen, Browser-Spielen und einem echten Baum mit 50 adressierbaren LEDs. Die Spiele laufen auf dem Handy. Ein ESP32-S3 soll die Webseite ausliefern und nach einem Sieg das zugehörige Geschenk beleuchten.
 
-**Aktueller Stand:** lauffähiger PoC ohne ESP, zwei spielbare Stationen (2048 und Memory), 22 bewusst offene Stationen, austauschbare Karte, manuelle Tageswahl, Lichtsteuerung und Controller-Simulation. Noch keine einsatzfähige Firmware oder elektrisch geprüfte Anlage. [Status und nächste Schritte](docs/software/status.md).
+**Aktueller Stand:** lauffähiger PoC ohne ESP, zwei spielbare Stationen (2048 und Memory), 22 bewusst offene Stationen, Memory gegen Computer oder zweite Person im WLAN, austauschbare Karte, manuelle Tageswahl, Lichtsteuerung und Controller-Simulation. Noch keine einsatzfähige Firmware oder elektrisch geprüfte Anlage. [Status und nächste Schritte](docs/software/status.md).
 
 ## In fünf Minuten starten
 
@@ -80,3 +80,9 @@ Dieses Repository ist ab jetzt der verbindliche Arbeitsort. Der frühere `advent
 Keine gespeicherten Fortschritte, keine Cloud und keine nachgeladenen Spiele-CDNs. Beim Start des Simulators ist das Licht aus. Ein Spielstart aktiviert kein Geschenk; erst die Gewinnmeldung tut das. Nach einer neuen Lichteinstellung wird die Geschenkmarkierung aufgehoben. Aktuell gilt ein gemeinsamer Baumzustand und eine aktive Runde, auch wenn mehrere Browser geöffnet sind.
 
 [Dokumentationsübersicht](docs/README.md) · [Lizenzen und Änderungen an den Originalspielen](THIRD_PARTY.md) · [Memory-Codeprüfung](docs/software/memory-review.md)
+
+## Memory spielen
+
+Tag 2 → Spiel starten → **Gegen den Computer** oder **Zweite Person einladen**. Für zwei Handys `npm run dev:lan` verwenden und auf beiden die ausgegebene LAN-Adresse öffnen. Die zweite Person tritt über den Einladungslink oder **Einer Memory-Runde beitreten** auf der Startseite bei, ohne eine neue Tagesaufgabe zu starten.
+
+Nur der Sieg der einladenden Person löst das Geschenk aus. Kurze Verbindungsabbrüche pausieren die Partie; vollständiges Neuladen erfordert eine neue Einladung. [Bedienung, Architektur und Grenzen](docs/software/multiplayer.md). Eigene Memory-Bilder bleiben ein Todo.

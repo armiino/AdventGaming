@@ -23,3 +23,5 @@ Genau 24 eindeutige Tagespunkte müssen innerhalb des Zeichenraums liegen. Der K
 Die Konfiguration verlangt eindeutige gültige Pixelindizes für alle 24 Tage. Mehrere Pixel je Geschenk sind möglich. Eine Bildschirmanzeige zählt für Menschen ab 1, die Konfigurationsdatei technisch ab 0. Nach Änderungen `npm run check`; `dist/controller-config.json` wird passend erzeugt. Später müssen Webexport und Controllerkonfiguration zusammen auf den ESP geladen werden.
 
 Geschichten, Tagespositionen und LED-Zuordnung haben getrennte Dateien. Eine Änderung der Karte kann dadurch keine elektrische Zuordnung verschieben.
+
+Memory ist jetzt ein Duell: `goal` sollte den Sieg beschreiben. Die Optionen betreffen weiterhin nur Paarzahl und Motivsatz. Eigene Fotos und zwölf Paare sind offene Aufgaben; Netzwerk- und Botregeln sind davon getrennt. [Memory-Modi](multiplayer.md).

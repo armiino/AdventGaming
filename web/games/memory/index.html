@@ -14,23 +14,73 @@
           <p class="eyebrow">KLEINE ENTDECKUNGEN</p>
           <h1>Was zusammengehört</h1>
         </div>
-        <button id="restart" type="button">Neu mischen</button>
       </header>
-      <p id="memory-goal" class="intro">Finde alle Paare.</p>
-      <div class="stats">
-        <span>Paare <output id="matches">0 / 6</output></span
-        ><span>Versuche <output id="moves">0</output></span>
-      </div>
-      <div
-        id="memory-grid"
-        class="memory-grid"
-        role="group"
-        aria-label="Memory-Karten"
-      ></div>
-      <p id="memory-status" class="status" role="status" aria-live="polite"></p>
+      <p id="memory-goal" class="intro">Wer mehr Paare findet, gewinnt.</p>
+      <section id="setup" aria-label="Spielmodus">
+        <div class="mode-buttons">
+          <button id="cpu-mode" type="button">Gegen den Computer</button
+          ><button id="host-mode" type="button">Zweite Person einladen</button>
+        </div>
+        <p class="intro">
+          Ein Treffer gibt einen Punkt und einen weiteren Zug. Nur dein Sieg als
+          einladende Person lässt das Geschenk leuchten.
+        </p>
+        <form id="join-form">
+          <label for="join-code">Bereits eingeladen? Raumcode eingeben</label>
+          <div class="join-row">
+            <input
+              id="join-code"
+              required
+              pattern="[a-fA-F0-9]{8}"
+              maxlength="8"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="8 Zeichen"
+            /><button type="submit">Beitreten</button>
+          </div>
+        </form>
+      </section>
+      <section id="invitation" hidden aria-label="Einladung">
+        <details id="invite-details" open>
+          <summary>Einladung · <strong id="room-code"></strong></summary>
+          <label for="invite-link">Einladungslink</label
+          ><input id="invite-link" readonly />
+          <p id="lan-note" class="intro"></p>
+        </details>
+      </section>
+      <p id="connection-status" role="status" aria-live="polite"></p>
+      <section id="board" hidden aria-label="Memory-Duell">
+        <div class="scoreboard">
+          <span>Du <output id="your-score">0</output></span
+          ><span
+            ><span id="opponent-label">Computer</span>
+            <output id="opponent-score">0</output></span
+          ><span>Paare <output id="matches">0 / 6</output></span>
+        </div>
+        <div
+          id="memory-grid"
+          class="memory-grid"
+          role="group"
+          aria-label="Memory-Karten"
+        ></div>
+        <p
+          id="memory-status"
+          class="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+        <button id="restart" type="button">Neue Runde</button>
+        <p id="rematch-note" hidden>
+          Die einladende Person kann eine neue Runde starten.
+        </p>
+      </section>
+      <button id="change-mode" type="button" hidden>
+        Runde verlassen / Modus wählen
+      </button>
       <footer>
         Spielkern: SEN LLC · <a href="LICENSE.txt">MIT-Lizenz</a><br />Für deine
-        Adventsreise angepasst.
+        Adventsreise angepasst. <a href="/" target="_top">Zur Reise</a>
       </footer>
     </main>
   </body>

@@ -101,3 +101,11 @@ Geprüft am 30.11.2026:
 - [PlatformIO: Standardprofil N8](https://docs.platformio.org/en/latest/boards/espressif32/esp32-s3-devkitc-1.html)
 - [Node Test Runner](https://nodejs.org/docs/latest-v22.x/api/test.html)
 - [Original-2048 und Herkunft](../../THIRD_PARTY.md)
+
+## Memory-Duell und wiederverwendbarer Raumtransport
+
+Memory besitzt eine eigene synchrone Duellregel-Schicht und getrennte Ansichten, Botstrategie und Rundensteuerung. Bei zwei Personen bleibt die einladende Browserseite die Spielautorität. Der Server vermittelt über einen unabhängigen Room Service öffentliche Ansichten und Aktionen. Die LED-Anwendungsregeln bleiben im bisherigen Controller Service.
+
+Der Transport verwendet derzeit serielles HTTP-Polling; für diese abwechselnden Züge werden keine zusätzlichen Bibliotheken benötigt. Gastaktionen tragen Reihenfolge und Spielstandversion. Der Gast erhält keine verdeckten Kartenwerte. Nur ein Host-Sieg erzeugt die vorhandene Gewinnmeldung. [Modulübersicht und Abwägung](multiplayer.md), [Raumvertrag](room-api.md).
+
+Diese Erweiterung ist kein allgemeiner automatischer Mehrspielermodus für beliebige Fremdspiele. Andere Spiele können die Verbindung wiederverwenden, brauchen aber passende Regeln und öffentliche Zustandsansichten. Auf dem ESP wird später nur der Raum-Service portiert; die JavaScript-Spielregeln bleiben auf dem Handy.

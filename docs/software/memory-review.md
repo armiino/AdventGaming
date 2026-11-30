@@ -1,6 +1,6 @@
 # Memory: Auswahl, Codeprüfung und Integration
 
-Stand: 30.11.2026. Tag 2 ist mit sechs Paaren spielbar. Der Sieg markiert Geschenk 2; aktuell sind das die Pixelindizes `[2, 3]`, in der Oberfläche LEDs 3 und 4.
+Stand: 30.11.2026. Tag 2 ist mit sechs Paaren spielbar, inzwischen als Duell gegen Computer oder eine zweite Person. Der Sieg markiert Geschenk 2; aktuell sind das die Pixelindizes `[2, 3]`, in der Oberfläche LEDs 3 und 4.
 
 ## Auswahl
 
@@ -28,7 +28,7 @@ Der übernommene Kern importiert keine Abhängigkeiten und verwendet weder Netzw
 ## Zuständigkeiten und Anpassung
 
 - `vendor/memory.js`: unveränderter Fremdcode für Mischen, Aufdecken, Paarprüfung und Spielzustand.
-- `memory-round.js`: eigene Rundenverwaltung, Wartezeit, Neustart und Abbruch; kein DOM und kein HTTP.
+- `memory-duel.js`, `duel-controller.js`, `memory-bot.js`, `memory-session.js`: Duellregeln, Lebenszyklus, Gegner und Zusammensetzung mit dem Raumtransport. Diese ersetzen den früheren Einzelspieler-Lebenszyklus `memory-round.js`; [aktuelle Modulübersicht](multiplayer.md).
 - `memory-view.js`: Darstellung und Eingaben; kennt keine LEDs oder API.
 - `integration.js`: begrenzte Optionen und genau eine Gewinnmeldung je übergeordneter Session.
 - `advent-adapter.js`: verbindet die Bausteine mit der Seite.
@@ -36,7 +36,7 @@ Der übernommene Kern importiert keine Abhängigkeiten und verwendet weder Netzw
 
 Unterstützt: `pairs` 4/6/8 und `theme` `emoji`/`numbers`. Zieltext bei geänderter Paarzahl ebenfalls anpassen. Eigene Fotos sind noch keine Konfigurationsoption; dafür wird später gezielt die Motivauswahl und Darstellung erweitert. Karte, allgemeiner Spiel-Host, Controller-API und Lichtsteuerung benötigten für Memory keine Änderungen.
 
-## Nachweise
+## Nachweise der ursprünglichen Einzelspieler-Integration
 
 - 38 übernommene Originaltests, 8 zusätzliche Memory-Tests und 15 bestehende Projekttests: insgesamt 61 bestanden.
 - Eigene Tests prüfen unter anderem Doppel-/Drittklicks, Neustart mit altem Timer, Abbruch, Optionsgrenzen, unveränderten Fremdkern und echte Paare bis zur Geschenkmarkierung im Simulator.
@@ -46,3 +46,5 @@ Unterstützt: `pairs` 4/6/8 und `theme` `emoji`/`numbers`. Zieltext bei geänder
 - Tatsächlicher Handy-Touchtest und ESP-/LED-Hardwaretest bleiben offen. Die Simulation bestätigt keine elektrische Funktion.
 
 Herkunft, exakte Revision und Lizenz: [Drittquellen](../../THIRD_PARTY.md).
+
+Die aktuelle Duellprüfung und verbleibenden Aufgaben sind unter [Memory: Computergegner und zwei Handys](multiplayer.md) sowie im [Projektstatus](status.md) dokumentiert. Der Fremdkern und seine 38 Tests blieben unverändert; eigene Tests wurden auf die Duellregeln umgestellt und erweitert.

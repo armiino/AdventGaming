@@ -43,3 +43,9 @@ Die automatische Prüfung deckt keine realen Touch-Gesten oder elektrische Eigen
 ## Hardwarephase
 
 Die lokale Node-Simulation wird später durch die Firmware ersetzt. Keine zweite Frontendimplementierung. Erst [Firmwarevorbereitung](../../firmware/README.md), dann [Hardwarecheckliste](../hardware/elektronik-bauplan.md). Die Programmierschnittstelle bleibt [Version 1](controller-api.md).
+
+## Zweispieler-Prüfung
+
+`tests/rooms.test.mjs` prüft den Room Service, verlorene Antworten und zwei echte HTTP-Clients. `tests/memory.test.mjs` prüft Duellregeln, Botwissen, Zugrecht, Ergebnisse, Lebenszyklus und Moduswechsel; `tests/memory-upstream.test.mjs` erhält die 38 Originaltests.
+
+Browsercheck: Gastgeber startet Tag 2, Gast tritt über Einladung bei (kein neuer Tagesstart), Zug auf beiden Seiten vergleichen, Fehlversuch/Zugwechsel, Punkte, Sieg und Geschenk, Verlassen und Codebeitritt prüfen. Computermodus separat bis zum Ende spielen. Für echte Geräte `npm run dev:lan` und die LAN-Adresse nutzen; Displaysperre und WLAN-Unterbrechung zusätzlich prüfen. Vollständiges Neuladen beginnt bewusst eine neue Sitzung. [Bedienung](multiplayer.md).

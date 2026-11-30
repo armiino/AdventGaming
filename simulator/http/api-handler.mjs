@@ -1,22 +1,6 @@
 import { HttpError, sendJson } from './errors.mjs';
 
-/** @param {import('node:http').IncomingMessage} request @returns {Promise<unknown>} */
-async function readJson(request) {
-  if (request.headers['content-type']?.split(';')[0] !== 'application/json')
-    throw new HttpError(415, 'JSON erforderlich.');
-  let bytes = 0;
-  const chunks = [];
-  for await (const chunk of request) {
-    bytes += chunk.length;
-    if (bytes > 2048) throw new HttpError(413, 'Anfrage zu groß.');
-    chunks.push(chunk);
-  }
-  try {
-    return JSON.parse(Buffer.concat(chunks).toString());
-  } catch {
-    throw new HttpError(400, 'Ungültiges JSON.');
-  }
-}
+import { readJson } from './read-json.mjs';
 
 /** HTTP adapter: translate requests to application operations, never decide gift mappings here.
  * @param {import('node:http').IncomingMessage} request

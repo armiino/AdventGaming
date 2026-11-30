@@ -16,7 +16,7 @@ const configuredStations = [
     story:
       'Manche Dinge findet man erst auf den zweiten Blick. Nimm dir einen Moment, entdecke die kleinen Paare und bringe das nächste Geschenk zum Leuchten.',
     game: 'memory',
-    goal: 'Tagesziel: alle 6 Paare finden',
+    goal: 'Tagesziel: das Memory-Duell gewinnen',
     options: { pairs: 6, theme: 'emoji' },
   },
 ];

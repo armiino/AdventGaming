@@ -4,7 +4,8 @@ export const games = {
   memory: {
     title: 'Memory',
     entry: '/games/memory/index.html',
-    instructions: 'Karten antippen · alle Paare finden · ohne Zeitdruck',
+    instructions:
+      'Gegen Computer oder zweite Person · mehr Paare finden · ohne Zeitdruck',
   },
   2048: {
     title: '2048',

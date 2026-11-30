@@ -51,9 +51,13 @@ Nur Registry und Stationszuordnung ändern und das neue Spiel samt Adapter ableg
 
 ## Bereits enthalten
 
-| Tag | Spiel  | Integration und Optionen                                                                                                                                            |
-| --- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | 2048   | Bestehendes Spiel einschließlich angepasster Oberfläche, Ziel 128; Touch/Pfeiltasten/zusätzliche Richtungstasten. Der Adapter erlaubt bestimmte Zweierpotenz-Ziele. |
-| 2   | Memory | Unveränderter vorhandener Spielkern mit eigener kleiner Oberfläche; sechs Paare, kein Zeitlimit. Erlaubt sind 4/6/8 Paare und Motive `emoji`/`numbers`.             |
+| Tag | Spiel  | Integration und Optionen                                                                                                                                                                         |
+| --- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | 2048   | Bestehendes Spiel einschließlich angepasster Oberfläche, Ziel 128; Touch/Pfeiltasten/zusätzliche Richtungstasten. Der Adapter erlaubt bestimmte Zweierpotenz-Ziele.                              |
+| 2   | Memory | Unveränderter vorhandener Spielkern mit eigener kleiner Oberfläche; sechs Paare, Duell gegen Computer oder zweite Person, kein Zeitlimit. Erlaubt sind 4/6/8 Paare und Motive `emoji`/`numbers`. |
 
 Ein Zielwechsel muss zur Beschreibung und zu den erlaubten Adapteroptionen passen. Memory trennt Regeln, Rundenlebenszyklus, Ansicht und Gewinnmeldung; [Codeprüfung und Zuständigkeiten](memory-review.md). Die [Memory-Tests](../../tests/memory.test.mjs) sind ein weiteres Muster für Erfolg, Abbruch und verspätete Rückrufe. Beide Spiele verwenden denselben Host und dieselbe Controller-Schnittstelle ohne spielabhängige Sonderfälle.
+
+## Mehrspielerfähigkeit
+
+Memory ist das erste Spiel mit zwei Gegnerarten. Der Raumtransport ist gemeinsam nutzbar, die eigentlichen Duellregeln bleiben im Spiel. Eine einfache `postMessage`-Gewinnmeldung macht ein Einzelspiel noch nicht mehrspielerfähig. Details und Verantwortlichkeiten: [Memory und Raumtransport](multiplayer.md).

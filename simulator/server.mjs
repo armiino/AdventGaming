@@ -1,4 +1,7 @@
 import http from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { createRoomService } from './application/room-service.mjs';
+import { handleRooms } from './http/room-handler.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
@@ -19,6 +22,10 @@ export function createServer(
   controller = createSimulator(),
 ) {
   const directory = path.resolve(root);
+  const rooms = createRoomService({
+    createCode: () => randomUUID().slice(0, 8).toUpperCase(),
+    isSessionCurrent: controller.isSessionCurrent,
+  });
   return http.createServer(async (request, response) => {
     response.setHeader('Content-Security-Policy', csp);
     response.setHeader('X-Content-Type-Options', 'nosniff');
@@ -26,6 +33,7 @@ export function createServer(
     response.setHeader('Cache-Control', 'no-store');
     try {
       const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+      if (await handleRooms(request, response, pathname, rooms)) return;
       if (await handleApi(request, response, pathname, controller)) return;
       await serveStatic(request, response, pathname, directory);
     } catch (error) {

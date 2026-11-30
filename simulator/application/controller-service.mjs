@@ -36,6 +36,9 @@ export function createControllerService({
   const snapshot = () => structuredClone(state);
   return {
     state: snapshot,
+    /** Internal composition hook; never exposed as an HTTP endpoint.
+     * @param {string} id @param {string} game */
+    isSessionCurrent: (id, game) => session?.id === id && session.game === game,
     /** @param {unknown} body */
     lights(body) {
       if (!isLightSettings(body))

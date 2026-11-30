@@ -35,3 +35,7 @@ Stand der Recherche: 30.11.2026.
 - [Espressif: WebServer](https://github.com/espressif/arduino-esp32/tree/master/libraries/WebServer)
 - [Espressif: LittleFS](https://github.com/espressif/arduino-esp32/tree/master/libraries/LittleFS)
 - [FastLED: Originalrepository](https://github.com/FastLED/FastLED)
+
+## Ergänzung für Memory zu zweit
+
+Für Netzwerkduelle zusätzlich die [Raum-API](../docs/software/room-api.md) implementieren: zwei Teilnehmer, zeitlich begrenzter Raum, öffentliche Ansicht, eine offene Gastaktion, Versions-/Aktionsbestätigungen und Anwesenheit. Die Spielregeln und der Bot bleiben im Browser; sie werden nicht in C++ dupliziert. Speichergrenzen, HTTP-Polling mit zwei Handys und gleichzeitige LED-Ausgabe auf dem echten Board messen. Die heutige Implementierung befindet sich ausschließlich im Node-Simulator. Die ursprüngliche Licht-/Gewinn-API allein ermöglicht noch kein Netzwerkduell.
