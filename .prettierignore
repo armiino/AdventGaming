@@ -5,3 +5,6 @@ web/games/2048/style/
 web/games/2048/LICENSE.txt
 docs/hardware/elektronik-bauplan.md
 package-lock.json
+web/games/memory/vendor/memory.js
+web/games/memory/LICENSE.txt
+tests/memory-upstream.test.mjs

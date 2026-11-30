@@ -4,7 +4,7 @@ Status: beschlossen für den ersten Repository-PoC am 30.11.2026. Umsetzung und 
 
 ## Ziel und Grenzen
 
-24 persönliche Adventsstationen, austauschbare Browser-Spiele, eine unabhängig gestaltbare Karte und 50 LEDs an einem ESP32-S3 N16R8. Zunächst bleibt genau ein Spiel spielbar: 2048. Keine neue Designrunde, keine 23 zusätzlichen Spiele und keine ungetestete Firmware in dieser Migration.
+24 persönliche Adventsstationen, austauschbare Browser-Spiele, eine unabhängig gestaltbare Karte und 50 LEDs an einem ESP32-S3 N16R8. Die erste Migration enthielt 2048; inzwischen ist Memory als zweites Spiel hinzugefügt. 22 Stationen bleiben offen. Neue Spiele werden einzeln aufgenommen und geprüft. Die echte ESP-Firmware ist noch nicht implementiert.
 
 ## Entscheidungen vor der Umsetzung
 

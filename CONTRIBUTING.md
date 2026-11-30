@@ -4,7 +4,7 @@
 
 1. README lesen, Node 22 verwenden, `npm ci --ignore-scripts` ausführen.
 2. [Architektur](docs/software/architecture.md) und [aktuellen Status](docs/software/status.md) lesen.
-3. `npm run dev` starten und Tag 1 spielen; erst danach den betroffenen Bereich ändern.
+3. `npm run dev` starten und Tag 1 (2048) und Tag 2 (Memory) ausprobieren; erst danach den betroffenen Bereich ändern.
 4. Kleine, thematisch zusammenhängende Commits erstellen. Keine neuen Spiele oder Designänderungen mit einem Infrastrukturumbau vermischen.
 
 ## Codekonventionen

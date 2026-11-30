@@ -23,3 +23,20 @@ Unverändert übernommen: Spielfeld-, Kachel- und Eingabelogik sowie benötigte 
 Die SPIELLOGIK ist überwiegend Originalcode. Die Nutzung der vorhandenen Touch-Events wird noch auf dem tatsächlichen Zielhandy geprüft. Das Projekt ist kein offizielles Angebot des Originalautors.
 
 Für jedes weitere Spiel vor Einbau dieselben Angaben erfassen. Eine pauschale Open-Source-Angabe im Blog genügt nicht für die Rechte an enthaltenen Bildern und Sounds.
+
+## Memory
+
+- Original: https://github.com/sen-ltd/memory-game
+- Autor und Copyright: 2026 SEN LLC (SEN 合同会社)
+- Übernommener Commit: `7be6a32f0913c5325208e33fb059b4061fb03704`
+- Abruf und Prüfung: 30.11.2026
+- Lizenz: MIT; vollständige Originaldatei in `web/games/memory/LICENSE.txt`.
+- Versionsgebundener Vergleich: https://github.com/sen-ltd/memory-game/tree/7be6a32f0913c5325208e33fb059b4061fb03704
+
+Unverändert übernommen: `src/memory.js` als `web/games/memory/vendor/memory.js` (Spiellogik, 183 Zeilen). SHA-256: `11895d380f36b1870d562965041c3d4a394248a8e1fc29128ace79446ff37a21`.
+
+Die 38 Originaltests aus `tests/memory.test.js` liegen in `tests/memory-upstream.test.mjs`; ausschließlich der Importpfad wurde angepasst. Originalkern, Tests und Lizenz bleiben von unserer Formatierung ausgenommen.
+
+Eigene Ergänzungen: Typdeklaration `vendor/memory.d.ts`, deutsche Oberfläche (`index.html`, `memory.css`, `memory-view.js`), Lebenszyklus und verzögerte Paarprüfung (`memory-round.js`), Optionsprüfung und einmalige Gewinnmeldung (`integration.js`) sowie deren Zusammensetzung (`advent-adapter.js`). Die Originaloberfläche, Speicherung und Übersetzungsdateien wurden nicht übernommen. Es wurden keine Bilder, Fonts oder Sounds kopiert; die Kartensymbole sind System-Emojis oder Zahlen.
+
+Wir verwenden den vorhandenen Spielkern mit einer eigenen Oberfläche, nicht das unveränderte Gesamtspiel. Auswahl, Befunde und Prüfungen: [Memory-Codeprüfung](docs/software/memory-review.md).

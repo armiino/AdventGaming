@@ -8,7 +8,7 @@ test('Start erzeugt kein Geschenk; Siege sind wiederholbar und alte Runden ungü
   assert.throws(() =>
     simulator.lights({ mode: 'white', brightness: 101, color: '#ffffff' }),
   );
-  assert.throws(() => simulator.start({ day: 2 }));
+  assert.throws(() => simulator.start({ day: 3 }));
   const old = simulator.start({ day: 1 });
   assert.equal(simulator.state().giftDay, null);
   const current = simulator.start({ day: 1 });

@@ -15,4 +15,6 @@ Für neue Mitarbeitende: zuerst [Projekt-README](../README.md), dann [Architektu
 | [Firmware-Einstieg](../firmware/README.md)                    | Kompatibilität und bevorstehende Implementierung                 |
 | [Drittquellen](../THIRD_PARTY.md)                             | Lizenz, Upstream-Revision und Änderungen                         |
 
+[Memory-Codeprüfung](software/memory-review.md): Kandidaten, Befunde, Anpassungen und Prüfergebnisse des zweiten Spiels.
+
 Dokumentation gehört zum Code: bei einer Schnittstellen- oder Ablaufänderung im selben Commit aktualisieren.

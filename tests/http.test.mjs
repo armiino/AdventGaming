@@ -56,6 +56,20 @@ test('HTTP-Vertrag: lokale Assets, Ablehnung fremder Anfragen und kompletter Gew
     assert.equal(state.simulated, true);
     assert.deepEqual(state.giftPixels, [0, 1]);
     assert.equal((await post('/api/game/start', { day: 24 })).status, 409);
+    assert.equal(
+      (await fetch(origin + '/games/memory/index.html')).status,
+      200,
+    );
+    assert.equal(
+      (await fetch(origin + '/games/memory/vendor/memory.js')).status,
+      200,
+    );
+    const memory = await client.start(2);
+    assert.equal(memory.game, 'memory');
+    assert.deepEqual(memory.options, { pairs: 6, theme: 'emoji' });
+    const memoryWin = await client.win(memory);
+    assert.deepEqual(memoryWin.giftPixels, [2, 3]);
+    await client.cancel(memory);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

@@ -24,6 +24,7 @@ test('Kartenkoordinaten und Spielzuordnung sind unabhängig austauschbar', () =>
   changed[0].game = 'replacement';
   changed[0].options = { difficulty: 'easy' };
   const registry = {
+    ...games,
     replacement: {
       title: 'Ersatzspiel',
       entry: '/games/replacement/index.html',

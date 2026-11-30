@@ -26,7 +26,8 @@ VS Code ist die gemeinsame IDE. Node 22.14+ innerhalb der Hauptversion 22 und np
 - Controller: kein Geschenk durch Start, aktuelle Runde entscheidet, stale Cancel kann neuere Runde nicht löschen, Rückgaben sind Kopien.
 - HTTP: echter Browser-Client gegen lokalen Server, lokale Assets, Pfadgrenzen, Fremd-Origin und Fehlerfälle.
 - Schichten: andere Spiel-/LED-Konfiguration in den Service einsetzen und über denselben HTTP-Adapter ansprechen; fachliche und technische Fehler getrennt behandeln.
-- Originalspiel: ein echter Merge von 64 + 64 führt genau zu einer Gewinnmeldung; keine simulierte Gewinntaste.
+- 2048: ein echter Merge von 64 + 64 führt genau zu einer Gewinnmeldung; keine simulierte Gewinntaste.
+- Memory: 38 Originaltests plus eigene Tests für Optionen, Lebenszyklus, doppelte Meldungen und tatsächliche Paare bis zur LED-Zuordnung. Eigene Memory-Module werden ebenfalls strikt typgeprüft; der unveränderte Fremdkern bleibt separat.
 
 Die automatische Prüfung deckt keine realen Touch-Gesten oder elektrische Eigenschaften ab. Zusätzlich Browsercheck: Startseite, Tag wechseln, Start/Schließen, Lichtmodi, Helligkeit, schmale Ansicht ohne horizontalen Scrollbalken. Auf dem tatsächlichen Handy später Wischen und Bedienbarkeit prüfen.
 
@@ -35,7 +36,7 @@ Die automatische Prüfung deckt keine realen Touch-Gesten oder elektrische Eigen
 - **Seite per Doppelklick geöffnet:** den HTTP-Server starten und dessen Adresse nutzen; `file://` hat keine Controller-API.
 - **Port belegt:** anderen laufenden Entwicklungsserver beenden oder `PORT=4174 npm run dev` verwenden.
 - **Handy erreicht Seite nicht:** `dev:lan`, gemeinsames WLAN, Rechnerfirewall prüfen. Gastnetz-Isolation kann Verbindungen verhindern.
-- **Spiel noch nicht eingebunden:** nur Tag 1 ist derzeit freigeschaltet; kein Installationsfehler.
+- **Spiel noch nicht eingebunden:** nur Tag 1 (2048) und Tag 2 (Memory) sind derzeit spielbar; kein Installationsfehler.
 - **Runde nicht mehr aktuell:** Serverneustart oder ein anderer Browser hat eine neue Runde angelegt. Spiel schließen und neu starten.
 - **Änderung nicht sichtbar:** neu laden; der Quellserver hat kein Browser-Hot-Reload. Bei `preview` erst neu bauen.
 

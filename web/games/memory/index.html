@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Memory · Was zusammengehört</title>
+    <link rel="stylesheet" href="memory.css" />
+    <script type="module" src="advent-adapter.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">KLEINE ENTDECKUNGEN</p>
+          <h1>Was zusammengehört</h1>
+        </div>
+        <button id="restart" type="button">Neu mischen</button>
+      </header>
+      <p id="memory-goal" class="intro">Finde alle Paare.</p>
+      <div class="stats">
+        <span>Paare <output id="matches">0 / 6</output></span
+        ><span>Versuche <output id="moves">0</output></span>
+      </div>
+      <div
+        id="memory-grid"
+        class="memory-grid"
+        role="group"
+        aria-label="Memory-Karten"
+      ></div>
+      <p id="memory-status" class="status" role="status" aria-live="polite"></p>
+      <footer>
+        Spielkern: SEN LLC · <a href="LICENSE.txt">MIT-Lizenz</a><br />Für deine
+        Adventsreise angepasst.
+      </footer>
+    </main>
+  </body>
+</html>

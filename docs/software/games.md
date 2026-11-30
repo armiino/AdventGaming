@@ -17,7 +17,7 @@ Die Reise braucht keine 24 verschiedenen Frameworks. Sie braucht pro aufgenommen
    }
    ```
 
-4. In `web/content/stations.js` einem Tag `game: 'memory'`, eine passende `goal`-Beschreibung und beispielsweise `options: { pairs: 6 }` geben. Das Beispiel ist eine Anleitung, noch kein enthaltenes Memory.
+4. In `web/content/stations.js` einem Tag `game: 'memory'`, eine passende `goal`-Beschreibung und beispielsweise `options: { pairs: 6, theme: 'emoji' }` geben. Memory ist bereits auf Tag 2 eingebunden und dient als konkretes Beispiel.
 5. Im Spiel einen kleinen Adapter ergänzen: Optionen lesen und auf erlaubte Werte begrenzen, neue Runde starten, dauerhafte Spielstandspeicherung bei Bedarf deaktivieren, beim echten Erfolg die Meldung senden. Beispiel:
 
    ```js
@@ -49,4 +49,11 @@ Nur Registry und Stationszuordnung ändern und das neue Spiel samt Adapter ableg
 - Lizenz und Versionsbindung vor Aufnahme, Fremdspieländerungen dokumentieren.
 - Beim Verlassen wird der iframe entfernt. Alle Spielzustände und Browser-Timer dieses Frames enden damit. Fortschritt wird nicht absichtlich gespeichert.
 
-Die gegenwärtige Runde ist Original-2048 mit Ziel 128 und Touch/Pfeiltasten/zusätzlichen Richtungstasten. Der Adapter erlaubt nur bestimmte Zweierpotenz-Ziele. Ein Zielwechsel muss deshalb sowohl zur Beschreibung als auch zu den erlaubten Adapteroptionen passen.
+## Bereits enthalten
+
+| Tag | Spiel  | Integration und Optionen                                                                                                                                            |
+| --- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | 2048   | Bestehendes Spiel einschließlich angepasster Oberfläche, Ziel 128; Touch/Pfeiltasten/zusätzliche Richtungstasten. Der Adapter erlaubt bestimmte Zweierpotenz-Ziele. |
+| 2   | Memory | Unveränderter vorhandener Spielkern mit eigener kleiner Oberfläche; sechs Paare, kein Zeitlimit. Erlaubt sind 4/6/8 Paare und Motive `emoji`/`numbers`.             |
+
+Ein Zielwechsel muss zur Beschreibung und zu den erlaubten Adapteroptionen passen. Memory trennt Regeln, Rundenlebenszyklus, Ansicht und Gewinnmeldung; [Codeprüfung und Zuständigkeiten](memory-review.md). Die [Memory-Tests](../../tests/memory.test.mjs) sind ein weiteres Muster für Erfolg, Abbruch und verspätete Rückrufe. Beide Spiele verwenden denselben Host und dieselbe Controller-Schnittstelle ohne spielabhängige Sonderfälle.

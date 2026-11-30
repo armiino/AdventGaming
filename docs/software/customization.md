@@ -4,7 +4,7 @@
 
 `web/content/stations.js` enthält genau 24 Stationen. `day` ist ihre feste Identität, unabhängig von Position oder Titel. `title`, `story` und `goal` sind sichtbare Texte. `game: null` lässt eine Station sichtbar, aber nicht spielbar. `options` werden an das ausgewählte Spiel übergeben.
 
-Zurzeit werden Stationen mit `Array.from` erzeugt. Für 24 persönliche Texte kann die Datei ohne weitere Architekturänderung ein ausdrücklich geschriebenes Array mit 24 Objekten exportieren. Keine HTML-Fragmente in Texte einsetzen; die Darstellung verwendet `textContent`. Fotos und zusätzliche Geschichtenformate sind nächste Designarbeit, noch keine implementierten Inhaltsfelder.
+Die persönlichen Stationen stehen im Array `configuredStations`. Dort einen Tag bearbeiten oder ein neues Tagesobjekt ergänzen; der Export füllt die übrigen Tage automatisch mit Platzhaltern. Pro Tag nur ein Objekt anlegen. Memory nutzt aktuell `options: { pairs: 6, theme: 'emoji' }`: möglich sind 4/6/8 Paare sowie `emoji`/`numbers`; den Zieltext passend ändern. Keine HTML-Fragmente in Texte einsetzen; die Darstellung verwendet `textContent`. Fotos und zusätzliche Geschichtenformate sind nächste Designarbeit, noch keine implementierten Inhaltsfelder.
 
 ## Andere Landkarte
 

@@ -15,7 +15,14 @@
     "web/src/**/*.js",
     "web/src/**/*.d.ts",
     "web/content/**/*.js",
-    "simulator/**/*.mjs"
+    "simulator/**/*.mjs",
+    "web/games/memory/*.js",
+    "web/games/memory/vendor/*.d.ts"
   ],
-  "exclude": ["web/games", "dist", "node_modules"]
+  "exclude": [
+    "web/games/2048",
+    "web/games/memory/vendor/memory.js",
+    "dist",
+    "node_modules"
+  ]
 }

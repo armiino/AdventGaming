@@ -2,7 +2,7 @@
 
 Eine persönliche Adventsreise mit 24 Stationen, Browser-Spielen und einem echten Baum mit 50 adressierbaren LEDs. Die Spiele laufen auf dem Handy. Ein ESP32-S3 soll die Webseite ausliefern und nach einem Sieg das zugehörige Geschenk beleuchten.
 
-**Aktueller Stand:** lauffähiger PoC ohne ESP, eine spielbare Station (2048), 23 bewusst offene Stationen, austauschbare Karte, manuelle Tageswahl, Lichtsteuerung und Controller-Simulation. Noch keine einsatzfähige Firmware oder elektrisch geprüfte Anlage. [Status und nächste Schritte](docs/software/status.md).
+**Aktueller Stand:** lauffähiger PoC ohne ESP, zwei spielbare Stationen (2048 und Memory), 22 bewusst offene Stationen, austauschbare Karte, manuelle Tageswahl, Lichtsteuerung und Controller-Simulation. Noch keine einsatzfähige Firmware oder elektrisch geprüfte Anlage. [Status und nächste Schritte](docs/software/status.md).
 
 ## In fünf Minuten starten
 
@@ -34,8 +34,6 @@ AdventGaming/
 │   ├── index.html          Seitenstruktur
 │   └── app.css             Gestaltung der Reise
 ├── simulator/              Ersatz für den ESP während der Entwicklung
-│   ├── application/        Spielrunden und Lichtregeln ohne HTTP-Abhängigkeit
-│   └── http/               API-Adapter, Fehlerübersetzung und Dateiauslieferung
 │   ├── application/        Spielrunden und Lichtregeln ohne HTTP-Abhängigkeit
 │   └── http/               API-Adapter, Fehlerübersetzung und Dateiauslieferung
 ├── firmware/               Dokumentierter Einstieg für die kommende ESP-Firmware
@@ -81,4 +79,4 @@ Dieses Repository ist ab jetzt der verbindliche Arbeitsort. Der frühere `advent
 
 Keine gespeicherten Fortschritte, keine Cloud und keine nachgeladenen Spiele-CDNs. Beim Start des Simulators ist das Licht aus. Ein Spielstart aktiviert kein Geschenk; erst die Gewinnmeldung tut das. Nach einer neuen Lichteinstellung wird die Geschenkmarkierung aufgehoben. Aktuell gilt ein gemeinsamer Baumzustand und eine aktive Runde, auch wenn mehrere Browser geöffnet sind.
 
-[Dokumentationsübersicht](docs/README.md) · [Lizenzen und Änderungen am Originalspiel](THIRD_PARTY.md)
+[Dokumentationsübersicht](docs/README.md) · [Lizenzen und Änderungen an den Originalspielen](THIRD_PARTY.md) · [Memory-Codeprüfung](docs/software/memory-review.md)
