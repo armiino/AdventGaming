@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102c2c" />
+    <title>Eine kleine Adventsreise</title>
+    <link rel="stylesheet" href="app.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">✦ ADVENTSREISE</a
+      ><span id="environment" class="badge">Verbinde …</span>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">24 TAGE. EINE GESCHICHTE.</p>
+        <h1>Ein bisschen Licht.<br />Ein kleines Abenteuer.</h1>
+        <p>Folge dem Weg, löse ein Rätsel und finde dein Geschenk.</p>
+      </section>
+      <div class="journey-layout">
+        <section class="map-card" aria-labelledby="map-title">
+          <div class="section-head">
+            <h2 id="map-title">Dein Weg durch den Advent</h2>
+            <span>01 — 24</span>
+          </div>
+          <div id="map" class="map">
+            <svg
+              preserveAspectRatio="none"
+              viewBox="0 0 600 400"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern
+                  id="snow"
+                  width="72"
+                  height="63"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="17" cy="21" r="1.2" fill="#e9f1db" opacity=".2" />
+                  <circle cx="54" cy="49" r=".8" fill="#e9f1db" opacity=".3" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#snow)" />
+              <path
+                id="trail"
+                fill="none"
+                stroke="#92a78c"
+                stroke-opacity=".4"
+                stroke-width="2"
+                stroke-dasharray="4 9"
+              />
+            </svg>
+            <div id="avatar" aria-hidden="true">✦</div>
+          </div>
+          <p class="map-note">
+            Erste Etappe spielbar. Die anderen Stationen gestalten wir
+            gemeinsam.
+          </p>
+        </section>
+        <section class="station-card" aria-labelledby="station-title">
+          <label for="day">Dezembertag wählen</label>
+          <div class="date-row">
+            <input id="day" type="number" min="1" max="24" value="1" /><button
+              id="today"
+              class="quiet"
+            >
+              Heutiges Datum
+            </button>
+          </div>
+          <p id="date-note" class="muted"></p>
+          <p id="station-number" class="eyebrow"></p>
+          <h2 id="station-title"></h2>
+          <p id="story"></p>
+          <p id="goal" class="goal"></p>
+          <button id="play" class="primary">Spiel starten</button>
+          <p id="station-status" class="muted"></p>
+        </section>
+      </div>
+      <section class="lights-card" aria-labelledby="lights-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">DEIN BAUM</p>
+            <h2 id="lights-title">Licht für diesen Moment</h2>
+          </div>
+          <span id="connection" class="badge">Verbinde …</span>
+        </div>
+        <div class="light-controls">
+          <div class="modes" aria-label="Lichtmodus">
+            <button data-mode="off" aria-pressed="true">Aus</button
+            ><button data-mode="white" aria-pressed="false">Weiß</button
+            ><button data-mode="color" aria-pressed="false">
+              Lieblingsfarbe</button
+            ><button data-mode="rainbow" aria-pressed="false">Bunt</button>
+          </div>
+          <label class="color-label"
+            >Farbe <input id="color" type="color" value="#f5c96a" /></label
+          ><label class="brightness-label"
+            >Helligkeit <output id="brightness-value">25 %</output
+            ><input id="brightness" type="range" min="0" max="100" value="25"
+          /></label>
+        </div>
+        <div id="pixels" class="pixels" aria-label="Vorschau der 50 LEDs"></div>
+        <p id="light-status" class="muted" aria-live="polite">
+          Noch kein Geschenk hervorgehoben.
+        </p>
+      </section>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <footer>
+        Ein erster Prototyp, noch keine fertige Reise.
+        <a href="games/2048/LICENSE.txt">2048 · Gabriele Cirulli · MIT</a>
+      </footer>
+    </main>
+    <dialog id="game-dialog">
+      <div class="game-top">
+        <div>
+          <p class="eyebrow">DEINE TAGESAUFGABE</p>
+          <h2 id="game-title"></h2>
+        </div>
+        <button id="close-game" aria-label="Spiel schließen">Schließen</button>
+      </div>
+      <div id="game-slot"></div>
+      <div id="win-panel" hidden>
+        <h2>Deine Tagesaufgabe ist gelöst.</h2>
+        <p id="win-text"></p>
+        <button id="retry-win" hidden>Noch einmal übertragen</button
+        ><button id="back-map" class="primary">Zurück zur Reise</button>
+      </div>
+    </dialog>
+  </body>
+</html>

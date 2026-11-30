@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>2048 – Adventsreise</title>
+
+    <link href="style/main.css" rel="stylesheet" type="text/css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="advent.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="heading">
+        <h1 class="title">128</h1>
+        <div class="scores-container">
+          <div class="score-container">0</div>
+          <div class="best-container">0</div>
+        </div>
+      </div>
+
+      <div class="above-game">
+        <p class="game-intro">
+          Verbinde gleiche Zahlen. Dein Ziel: <strong>128</strong>.
+        </p>
+        <a class="restart-button">Neustart</a>
+      </div>
+
+      <div class="game-container">
+        <div class="game-message">
+          <p></p>
+          <div class="lower">
+            <a class="keep-playing-button">Weiterspielen</a>
+            <a class="retry-button">Noch einmal</a>
+          </div>
+        </div>
+
+        <div class="grid-container">
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+          <div class="grid-row">
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+            <div class="grid-cell"></div>
+          </div>
+        </div>
+
+        <div class="tile-container"></div>
+      </div>
+
+      <p class="game-explanation">
+        Wische über das Feld oder nutze die Pfeiltasten.
+      </p>
+      <div class="touch-buttons" aria-label="Alternative Steuerung">
+        <button data-move="0">Oben</button><button data-move="3">Links</button
+        ><button data-move="2">Unten</button
+        ><button data-move="1">Rechts</button>
+      </div>
+      <p class="credits">
+        2048 von Gabriele Cirulli · <a href="LICENSE.txt">MIT-Lizenz</a> · für
+        die Adventsreise angepasst
+      </p>
+    </div>
+
+    <script src="js/bind_polyfill.js"></script>
+    <script src="js/classlist_polyfill.js"></script>
+    <script src="js/animframe_polyfill.js"></script>
+    <script src="js/keyboard_input_manager.js"></script>
+    <script src="js/html_actuator.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/tile.js"></script>
+    <script src="js/local_storage_manager.js"></script>
+    <script src="js/game_manager.js"></script>
+    <script src="advent-adapter.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+web/games/2048/js/
+web/games/2048/style/
+web/games/2048/LICENSE.txt
+docs/hardware/elektronik-bauplan.md
+package-lock.json
