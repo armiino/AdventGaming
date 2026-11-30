@@ -39,3 +39,13 @@ Für die nächsten Arbeitsschritte bleibt dieses Repository die einzige aktive Q
 - Lokale Dokumentationslinks geprüft; Hardwarebauplan bytegleich mit der übernommenen Fassung.
 - GitHub-Actions-Workflow eingerichtet. Ein Lauf auf GitHub ist hier noch nicht als bestanden bestätigt.
 - Keine Firmware- oder Hardwareprüfung behauptet.
+
+## Nachschärfung der Serverarchitektur
+
+- [x] Schichtenarchitektur mit Service Layer ausdrücklich festgelegt und gegenüber MVC eingeordnet.
+- [x] HTTP-Adapter, statische Auslieferung und Fehlerübersetzung getrennt.
+- [x] Anwendungslogik von HTTP-Codes, konkreter Projektkonfiguration und Node-APIs entkoppelt.
+- [x] Konfiguration und Session-ID-Erzeugung über Dependency Injection eingebunden.
+- [x] Typprüfung auf den gesamten Simulator ausgeweitet; zusätzliche Tests für Serviceaustausch und Fehlerübersetzung ergänzt.
+
+Der Browser und der API-Vertrag bleiben unverändert. Die Firmware ist weiterhin ein offener Implementierungsschritt. `npm run check` ist erfolgreich: vollständige Typ- und Formatprüfung, **15 Tests** und unveränderter Webexport (91,1 KiB). Zusätzlich geprüft: andere Spiel-/LED-Konfiguration über denselben HTTP-Adapter, fachliche Fehlerübersetzung und Behandlung unerwarteter Fehler.

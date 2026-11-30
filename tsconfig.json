@@ -15,7 +15,7 @@
     "web/src/**/*.js",
     "web/src/**/*.d.ts",
     "web/content/**/*.js",
-    "simulator/controller.mjs"
+    "simulator/**/*.mjs"
   ],
   "exclude": ["web/games", "dist", "node_modules"]
 }

@@ -22,6 +22,8 @@ Bestellt/geplant ist ESP32-S3-DevKitC-1 **N16R8**, nicht das voreingestellte N8-
 8. [Elektronikbauplan](../docs/hardware/elektronik-bauplan.md) abarbeiten. Insbesondere die dort beschriebene Trennung externer ESP-Versorgung und USB beachten.
 9. API-Tests gegen Hardware ergänzen, Gesamtablauf am Handy und längeren realen Betrieb prüfen. Erst danach als hardwarebereit kennzeichnen.
 
+Die Firmware folgt derselben Schichtenarchitektur wie der Simulator: HTTP-Handler übersetzen Anfragen, die Anwendungslogik verwaltet Runden und Lichtregeln, ein LED-Treiber kapselt die physische Ausgabe. HTTP-Statuscodes bleiben bei den Handlern. C++ implementiert diese Trennung eigenständig; der JavaScript-Service wird nicht auf dem ESP ausgeführt.
+
 Die Firmware enthält später vier klar erkennbare Verantwortlichkeiten: Konfiguration, HTTP-Endpunkte, Spielrundenstatus und LED-Ausgabe. Eine konkrete Dateistruktur entsteht mit der Implementierung; leere Klassen oder Scheinfunktionen sind dafür nicht nötig.
 
 ## Primärquellen

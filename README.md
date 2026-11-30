@@ -34,6 +34,10 @@ AdventGaming/
 │   ├── index.html          Seitenstruktur
 │   └── app.css             Gestaltung der Reise
 ├── simulator/              Ersatz für den ESP während der Entwicklung
+│   ├── application/        Spielrunden und Lichtregeln ohne HTTP-Abhängigkeit
+│   └── http/               API-Adapter, Fehlerübersetzung und Dateiauslieferung
+│   ├── application/        Spielrunden und Lichtregeln ohne HTTP-Abhängigkeit
+│   └── http/               API-Adapter, Fehlerübersetzung und Dateiauslieferung
 ├── firmware/               Dokumentierter Einstieg für die kommende ESP-Firmware
 ├── scripts/                Export für das spätere ESP-Dateisystem
 ├── tests/                  Verhalten, Schnittstellen und Original-Spiel testen
@@ -53,9 +57,13 @@ AdventGaming/
 | Die Landkarte umgestalten                | `web/content/map.js`, [Kartenanleitung](docs/software/customization.md)                                          |
 | Ein Spiel austauschen                    | `web/content/games.js`, [Spieleintegration](docs/software/games.md)                                              |
 | Die LEDs einem anderen Geschenk zuordnen | `web/content/hardware.js`, anschließend Export neu bauen                                                         |
-| Controller-Verhalten verstehen           | [API-Vertrag](docs/software/controller-api.md), `simulator/controller.mjs`                                       |
+| Controller-Verhalten verstehen           | [API-Vertrag](docs/software/controller-api.md), `simulator/application/controller-service.mjs`                   |
 | Verdrahten                               | [Elektronikbauplan](docs/hardware/elektronik-bauplan.md) und [offene Hardwareprüfungen](docs/hardware/README.md) |
 | Am Projekt mitarbeiten                   | [CONTRIBUTING](CONTRIBUTING.md), [Architektur](docs/software/architecture.md)                                    |
+
+## Architekturpattern
+
+Schlanke **Schichtenarchitektur mit Service Layer und Dependency Injection**: HTTP-Verarbeitung und Anwendungsregeln sind getrennt. Die konkrete Konfiguration wird beim Start übergeben. Die Browserseite ist zusätzlich nach Karte, Spielen und Lichtbedienung gegliedert. Ein vollständiges MVC-Framework ist für die statische Webseite mit JSON-API nicht nötig. [Begründung und Modulgrenzen](docs/software/architecture.md).
 
 ## Verbindliche Prüfungen
 

@@ -16,6 +16,41 @@ Status: beschlossen für den ersten Repository-PoC am 30.11.2026. Umsetzung und 
 - **ESP-Firmware geplant:** C++ mit Arduino-ESP32, WLAN, WebServer, LittleFS und einem WS2811-fähigen LED-Treiber. Boardprofil, Framework-/Treiber-Version und Partitionstabelle erst nach gesondertem Kompatibilitäts- und Compile-Test festschreiben; Details in [firmware/README](../../firmware/README.md).
 - **Tests mit Node Test Runner**, Formatierung mit Prettier, reproduzierbare Dev-Abhängigkeiten über package-lock.json, dieselben Prüfungen lokal und in GitHub Actions.
 
+## Verwendete Patterns: Schichtenarchitektur, Service Layer und Dependency Injection
+
+Dies ist eine **schlanke Schichtenarchitektur mit Service Layer**, kein vollständiges MVC-Framework und keine behauptete vollständige Clean-Architecture-/Hexagonal-Implementierung. Die Weboberfläche ist zusätzlich nach Funktionsbereichen gegliedert.
+
+**MVC** trennt Model, View und Controller innerhalb der Benutzerinteraktion. Diese Verantwortlichkeiten sind auch für uns nützlich; ein zusätzliches MVC-Gerüst ist jedoch nicht erforderlich. Unser Server liefert statische Browserdateien und eine JSON-API, keine serverseitig erzeugten Seitenansichten. Der passende Schwerpunkt für den Server ist deshalb die Trennung von Transport und Anwendungsregeln.
+
+| Baustein               | Pattern / Aufgabe                                                | Konkreter Ort                                      |
+| ---------------------- | ---------------------------------------------------------------- | -------------------------------------------------- |
+| HTTP-Adapter           | Anfragen lesen, Operation aufrufen, JSON/Statuscodes ausgeben    | `simulator/http/api-handler.mjs`                   |
+| Application Service    | Lichtzustand, Spielrunde, gültiger Sieg und Geschenkzuordnung    | `simulator/application/controller-service.mjs`     |
+| Statische Auslieferung | Browserdateien mit korrekten Dateitypen ausliefern               | `simulator/http/static-files.mjs`                  |
+| Fehlerübersetzung      | Fachliche Fehler wie `STALE_SESSION` auf HTTP 409 abbilden       | `simulator/http/errors.mjs`                        |
+| Composition Root       | Konfiguration prüfen und konkrete Abhängigkeiten zusammenstecken | `simulator/controller.mjs`, `simulator/server.mjs` |
+| Browser-Ansichten      | Karte, Station und Lichtvorschau darstellen                      | `web/src/features/`                                |
+| Browser-API-Client     | HTTP und Antwortprüfung an einer Stelle                          | `web/src/services/controller-client.js`            |
+
+Der Application Service importiert keine HTTP-/Dateisystemfunktionen, keine Kartenansicht und keine konkrete Projektkonfiguration. Stationsdaten, LED-Zuordnung und Erzeugung von Runden-IDs werden als Funktionsargumente übergeben: **Dependency Injection ohne Container oder zusätzliche Bibliothek**. Das ermöglicht Tests mit anderer Spiel- und LED-Konfiguration, ohne einen Browser oder Server zu starten.
+
+Die Anwendungslogik liefert fachliche Ergebnisse und Fehlercodes. Nur der HTTP-Adapter kennt deren HTTP-Darstellung. Der Server kann seinerseits eine andere Serviceinstanz erhalten; der Integrationstest prüft diesen Austausch über den echten Browser-Client. Fachregeln werden nicht in den Routen dupliziert.
+
+Der Simulator hält Zustand im Arbeitsspeicher des Service. Eine Datenbank und damit ein Repository-Pattern sind derzeit nicht nötig. Die spätere C++-Firmware übernimmt dieselben Verantwortlichkeiten und den API-Vertrag; sie führt nicht den JavaScript-Service auf dem ESP aus. Der tatsächliche LED-Treiber wird dort gekapselt, sobald Hardwareansteuerung implementiert wird.
+
+```mermaid
+flowchart TD
+  Browser[Browser-API-Client] --> HTTP[HTTP-Adapter]
+  HTTP --> Service[Application Service]
+  Service --> State[Runden- und Lichtzustand im RAM]
+  Composition[Composition Root] -. Konfiguration und ID-Funktion .-> Service
+  Composition -. Serviceinstanz .-> HTTP
+```
+
+Praktische Regel: Eine neue Route darf kein Wissen über konkrete LEDs enthalten; eine neue Spielregel darf keinen HTTP-Statuscode setzen. Änderungen an Karte und UI gehören nicht in die Serverlogik. Die vollständige Simulatorseite wird nun ebenfalls streng typgeprüft.
+
+Grundlagen: [Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) und [Model View Controller](https://martinfowler.com/eaaCatalog/modelViewController.html), Martin Fowlers Pattern-Katalog. Das Pattern wird hier bewusst auf den kleinen Umfang des Projekts zugeschnitten.
+
 ## Verantwortlichkeiten
 
 | Ort                      | Verantwortung                                            | Darf nicht                      |
